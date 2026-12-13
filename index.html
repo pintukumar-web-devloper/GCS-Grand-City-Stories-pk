@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#080b12">
+    <title>GCS: Grand City Stories</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="game-container">
+        <div id="loading-screen">
+            <div class="studio-name">PK GAMES PRESENTS</div>
+            <div class="game-logo">GCS</div>
+            <div class="game-title">GRAND CITY STORIES</div>
+            <div class="tagline">THE CITY NEVER SLEEPS</div>
+            <div class="loading-line">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-text">INITIALIZING ANGEL VALLEY...</div>
+        </div>
+
+        <div id="main-menu" class="hidden">
+            <div class="menu-top">
+                <div class="menu-brand">
+                    <span class="brand-logo">GCS</span>
+                    <span class="brand-name">GRAND CITY STORIES</span>
+                </div>
+                <div class="menu-version">ANDROID EDITION</div>
+            </div>
+
+            <div class="menu-center">
+                <div class="city-label">WELCOME TO</div>
+                <h1>ANGEL VALLEY</h1>
+                <p>THE CITY NEVER SLEEPS</p>
+            </div>
+
+            <div class="menu-bottom">
+                <button id="play-button" class="menu-button primary-button">
+                    <span>START GAME</span>
+                    <span class="button-arrow">›</span>
+                </button>
+
+                <button id="garage-button" class="menu-button">
+                    CHARACTER GARAGE
+                </button>
+
+                <button id="settings-button" class="menu-button">
+                    SETTINGS
+                </button>
+
+                <div class="menu-footer">
+                    PK GAMES <span>•</span> GRAND CITY STORIES
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div id="game-canvas"></div>
+            <div id="game-hud">
+                <div class="hud-top">
+                    <div class="location-name">ANGEL VALLEY</div>
+                    <div class="game-time">12:00</div>
+                </div>
+
+                <div class="hud-left">
+                    <button id="map-button" class="hud-icon">MAP</button>
+                    <div id="joystick-area">
+                        <div id="joystick-base">
+                            <div id="joystick-knob"></div>
+                        </div>
+                    </div>
+                    <button id="phone-button" class="hud-icon">PHONE</button>
+                    <button id="weapon-button" class="hud-icon">FIGHT</button>
+                </div>
+
+                <div class="hud-right">
+                    <button class="action-button" id="jump-button">JUMP</button>
+                    <button class="action-button" id="run-button">RUN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
