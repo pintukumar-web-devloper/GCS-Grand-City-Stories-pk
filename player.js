@@ -9,73 +9,78 @@
 import * as THREE from "three";
 
 export function createPlayer() {
-
     const player = new THREE.Group();
 
     player.name = "GCS_Main_Character";
 
-    /* MATERIALS */
+    // ---------- MATERIALS ----------
 
-    const skinMaterial = new THREE.MeshStandardMaterial({
-        color: 0xb9825e,
-        roughness: 0.85
-    });
+    const materials = {
+        skin: new THREE.MeshStandardMaterial({
+            color: 0xb9825e,
+            roughness: 0.85
+        }),
 
-    const shirtMaterial = new THREE.MeshStandardMaterial({
-        color: 0x202c3b,
-        roughness: 0.8
-    });
+        shirt: new THREE.MeshStandardMaterial({
+            color: 0x202c3b,
+            roughness: 0.8
+        }),
 
-    const pantsMaterial = new THREE.MeshStandardMaterial({
-        color: 0x17191d,
-        roughness: 0.9
-    });
+        pants: new THREE.MeshStandardMaterial({
+            color: 0x17191d,
+            roughness: 0.9
+        }),
 
-    const shoeMaterial = new THREE.MeshStandardMaterial({
-        color: 0x090a0d,
-        roughness: 0.8
-    });
+        shoes: new THREE.MeshStandardMaterial({
+            color: 0x090a0d,
+            roughness: 0.8
+        }),
 
-    const hairMaterial = new THREE.MeshStandardMaterial({
-        color: 0x171311,
-        roughness: 0.9
-    });
+        hair: new THREE.MeshStandardMaterial({
+            color: 0x171311,
+            roughness: 0.9
+        })
+    };
 
-    /* BODY */
+    // ---------- BODY ----------
 
     const body = new THREE.Mesh(
         new THREE.CapsuleGeometry(0.42, 0.9, 4, 12),
-        shirtMaterial
+        materials.shirt
     );
 
+    body.name = "Player_Body";
     body.position.y = 1.25;
     body.castShadow = true;
-
+    body.receiveShadow = true;
     player.add(body);
 
-    /* NECK */
+    // ---------- NECK ----------
 
     const neck = new THREE.Mesh(
         new THREE.CylinderGeometry(0.13, 0.15, 0.2, 12),
-        skinMaterial
+        materials.skin
     );
 
+    neck.name = "Player_Neck";
     neck.position.y = 1.87;
+    neck.castShadow = true;
     player.add(neck);
 
-    /* HEAD */
+    // ---------- HEAD ----------
 
     const head = new THREE.Mesh(
         new THREE.SphereGeometry(0.32, 24, 24),
-        skinMaterial
+        materials.skin
     );
 
+    head.name = "Player_Head";
     head.position.y = 2.15;
     head.castShadow = true;
-
+    head.receiveShadow = true;
     player.add(head);
 
-    /* HAIR */
+    // ---------- HAIR ----------
 
     const hair = new THREE.Mesh(
         new THREE.SphereGeometry(
@@ -87,13 +92,15 @@ export function createPlayer() {
             0,
             Math.PI * 0.48
         ),
-        hairMaterial
+        materials.hair
     );
 
+    hair.name = "Player_Hair";
     hair.position.y = 2.23;
+    hair.castShadow = true;
     player.add(hair);
 
-    /* LEGS */
+    // ---------- LEGS ----------
 
     const legGeometry = new THREE.BoxGeometry(
         0.28,
@@ -103,24 +110,25 @@ export function createPlayer() {
 
     const leftLeg = new THREE.Mesh(
         legGeometry,
-        pantsMaterial
+        materials.pants
     );
 
+    leftLeg.name = "Player_Left_Leg";
     leftLeg.position.set(-0.19, 0.39, 0);
     leftLeg.castShadow = true;
+    player.add(leftLeg);
 
     const rightLeg = new THREE.Mesh(
         legGeometry,
-        pantsMaterial
+        materials.pants
     );
 
+    rightLeg.name = "Player_Right_Leg";
     rightLeg.position.set(0.19, 0.39, 0);
     rightLeg.castShadow = true;
-
-    player.add(leftLeg);
     player.add(rightLeg);
 
-    /* SHOES */
+    // ---------- SHOES ----------
 
     const shoeGeometry = new THREE.BoxGeometry(
         0.31,
@@ -130,22 +138,25 @@ export function createPlayer() {
 
     const leftShoe = new THREE.Mesh(
         shoeGeometry,
-        shoeMaterial
+        materials.shoes
     );
 
+    leftShoe.name = "Player_Left_Shoe";
     leftShoe.position.set(-0.19, 0.09, 0.07);
+    leftShoe.castShadow = true;
+    player.add(leftShoe);
 
     const rightShoe = new THREE.Mesh(
         shoeGeometry,
-        shoeMaterial
+        materials.shoes
     );
 
+    rightShoe.name = "Player_Right_Shoe";
     rightShoe.position.set(0.19, 0.09, 0.07);
-
-    player.add(leftShoe);
+    rightShoe.castShadow = true;
     player.add(rightShoe);
 
-    /* ARMS */
+    // ---------- ARMS ----------
 
     const armGeometry = new THREE.CapsuleGeometry(
         0.12,
@@ -156,24 +167,27 @@ export function createPlayer() {
 
     const leftArm = new THREE.Mesh(
         armGeometry,
-        shirtMaterial
+        materials.shirt
     );
 
+    leftArm.name = "Player_Left_Arm";
     leftArm.position.set(-0.53, 1.27, 0);
     leftArm.rotation.z = 0.12;
+    leftArm.castShadow = true;
+    player.add(leftArm);
 
     const rightArm = new THREE.Mesh(
         armGeometry,
-        shirtMaterial
+        materials.shirt
     );
 
+    rightArm.name = "Player_Right_Arm";
     rightArm.position.set(0.53, 1.27, 0);
     rightArm.rotation.z = -0.12;
-
-    player.add(leftArm);
+    rightArm.castShadow = true;
     player.add(rightArm);
 
-    /* HANDS */
+    // ---------- HANDS ----------
 
     const handGeometry = new THREE.SphereGeometry(
         0.13,
@@ -183,22 +197,25 @@ export function createPlayer() {
 
     const leftHand = new THREE.Mesh(
         handGeometry,
-        skinMaterial
+        materials.skin
     );
 
+    leftHand.name = "Player_Left_Hand";
     leftHand.position.set(-0.55, 0.88, 0);
+    leftHand.castShadow = true;
+    player.add(leftHand);
 
     const rightHand = new THREE.Mesh(
         handGeometry,
-        skinMaterial
+        materials.skin
     );
 
+    rightHand.name = "Player_Right_Hand";
     rightHand.position.set(0.55, 0.88, 0);
-
-    player.add(leftHand);
+    rightHand.castShadow = true;
     player.add(rightHand);
 
-    /* CHARACTER SETTINGS */
+    // ---------- CHARACTER SETTINGS ----------
 
     player.position.set(0, 0, 0);
 
@@ -206,10 +223,12 @@ export function createPlayer() {
         characterName: "GCS Main Character",
         walkSpeed: 4.5,
         runSpeed: 9,
-        isMoving: false
+        isMoving: false,
+        isRunning: false,
+        isJumping: false
     };
 
     player.castShadow = true;
 
     return player;
-      }
+       }
