@@ -3,10 +3,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   >
 
   <meta name="theme-color" content="#080b12">
@@ -16,11 +15,11 @@
 
   <link rel="stylesheet" href="./style.css">
 
-  <!-- Three.js module import -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
@@ -28,103 +27,55 @@
 
 <body>
 
-  <!-- =================================
-       LOADING SCREEN
-  ================================== -->
-
+  <!-- LOADING SCREEN -->
   <section id="loading-screen" class="loading-screen">
-
     <div class="loading-content">
-
       <p class="studio-label">PK GAMES PRESENTS</p>
-
       <h1 class="loading-logo">GCS</h1>
-
       <h2>GRAND CITY STORIES</h2>
-
-      <p class="loading-tagline">
-        THE CITY NEVER SLEEPS
-      </p>
+      <p class="loading-tagline">THE CITY NEVER SLEEPS</p>
 
       <div class="loading-progress">
         <div class="loading-progress-bar"></div>
       </div>
 
       <p class="loading-text">LOADING ANGEL VALLEY...</p>
-
     </div>
-
   </section>
 
-
-  <!-- =================================
-       MAIN MENU
-  ================================== -->
-
+  <!-- MAIN MENU -->
   <main id="main-menu" class="main-menu hidden">
 
     <header class="menu-header">
-
       <div class="brand">
         <span class="brand-logo">GCS</span>
-
         <div class="brand-info">
           <strong>GRAND CITY STORIES</strong>
           <small>ANDROID EDITION</small>
         </div>
       </div>
-
-      <div class="studio-name">
-        PK GAMES
-      </div>
-
+      <div class="studio-name">PK GAMES</div>
     </header>
 
-
     <section class="menu-content">
-
-      <p class="welcome-label">
-        WELCOME TO
-      </p>
-
-      <h1 class="city-title">
-        ANGEL VALLEY
-      </h1>
-
-      <p class="city-tagline">
-        THE CITY NEVER SLEEPS
-      </p>
+      <p class="welcome-label">WELCOME TO</p>
+      <h1 class="city-title">ANGEL VALLEY</h1>
+      <p class="city-tagline">THE CITY NEVER SLEEPS</p>
 
       <div class="menu-buttons">
-
-        <button
-          id="start-button"
-          class="menu-button primary-button"
-          type="button"
-        >
+        <button id="start-button" class="menu-button primary-button" type="button">
           START GAME
         </button>
 
-        <button
-          id="garage-button"
-          class="menu-button"
-          type="button"
-        >
+        <button id="garage-button" class="menu-button" type="button">
           CHARACTER GARAGE
         </button>
 
-        <button
-          id="settings-button"
-          class="menu-button"
-          type="button"
-        >
+        <button id="settings-button" class="menu-button" type="button">
           SETTINGS
         </button>
-
       </div>
-
     </section>
-
 
     <footer class="menu-footer">
       <span>PK GAMES</span>
@@ -133,113 +84,58 @@
 
   </main>
 
-
-  <!-- =================================
-       GAME SCREEN
-  ================================== -->
-
+  <!-- GAME SCREEN -->
   <section id="game-screen" class="game-screen hidden">
 
-    <!-- THREE.JS CANVAS -->
     <canvas id="game-canvas"></canvas>
 
-
-    <!-- GAME HUD -->
     <div id="game-hud" class="game-hud">
 
-      <!-- TOP INFORMATION -->
       <div class="hud-top">
-
         <div class="location-info">
           <strong>ANGEL VALLEY</strong>
           <small id="game-time">08:00</small>
         </div>
-
-        <div class="hud-brand">
-          GCS
-        </div>
-
+        <div class="hud-brand">GCS</div>
       </div>
 
-
-      <!-- LEFT CONTROLS -->
       <div class="hud-left">
 
-        <button
-          id="map-button"
-          class="hud-button map-button"
-          type="button"
-        >
+        <button id="map-button" class="hud-button map-button" type="button">
           MAP
         </button>
 
-        <div
-          id="joystick-base"
-          class="joystick-base"
-          aria-label="Movement joystick"
-        >
-
-          <div
-            id="joystick-knob"
-            class="joystick-knob"
-          ></div>
-
+        <div id="joystick-base" class="joystick-base" aria-label="Movement joystick">
+          <div id="joystick-knob" class="joystick-knob"></div>
         </div>
 
         <div class="utility-buttons">
-
-          <button
-            id="phone-button"
-            class="hud-button"
-            type="button"
-          >
+          <button id="phone-button" class="hud-button" type="button">
             PHONE
           </button>
 
-          <button
-            id="fight-button"
-            class="hud-button"
-            type="button"
-          >
+          <button id="fight-button" class="hud-button" type="button">
             ACTION
           </button>
-
         </div>
 
       </div>
 
-
-      <!-- RIGHT CONTROLS -->
       <div class="hud-right">
-
-        <button
-          id="jump-button"
-          class="action-button"
-          type="button"
-        >
+        <button id="jump-button" class="action-button" type="button">
           JUMP
         </button>
 
-        <button
-          id="run-button"
-          class="action-button"
-          type="button"
-        >
+        <button id="run-button" class="action-button" type="button">
           RUN
         </button>
-
       </div>
 
     </div>
-
   </section>
 
-
-  <!-- =================================
-       GAME JAVASCRIPT
-  ================================== -->
-
-  <script type="module" src="./game.js"></script>
+  <!-- NEW GAME ENTRY -->
+  <script type="module" src="./src/game.js"></script>
 
 </body>
 </html>
