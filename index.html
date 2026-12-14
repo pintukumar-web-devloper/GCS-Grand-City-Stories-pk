@@ -2,98 +2,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#080b12">
-    <title>GCS: Grand City Stories</title>
+  <meta charset="UTF-8">
 
-    <link rel="stylesheet" href="style.css">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
 
-    <script type="importmap">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="GCS: Grand City Stories - PK Games">
+
+  <title>GCS: Grand City Stories</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Three.js module import -->
+  <script type="importmap">
     {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-        }
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
     }
-    </script>
+  </script>
 </head>
 
 <body>
 
-    <div id="game-container">
-        <div id="loading-screen">
-            <div class="studio-name">PK GAMES PRESENTS</div>
-            <div class="game-logo">GCS</div>
-            <div class="game-title">GRAND CITY STORIES</div>
-            <div class="tagline">THE CITY NEVER SLEEPS</div>
-            <div class="loading-line">
-                <div class="loading-progress"></div>
-            </div>
-            <div class="loading-text">INITIALIZING ANGEL VALLEY...</div>
-        </div>
+  <!-- =================================
+       LOADING SCREEN
+  ================================== -->
 
-        <div id="main-menu" class="hidden">
-            <div class="menu-top">
-                <div class="menu-brand">
-                    <span class="brand-logo">GCS</span>
-                    <span class="brand-name">GRAND CITY STORIES</span>
-                </div>
-                <div class="menu-version">ANDROID EDITION</div>
-            </div>
+  <section id="loading-screen" class="loading-screen">
 
-            <div class="menu-center">
-                <div class="city-label">WELCOME TO</div>
-                <h1>ANGEL VALLEY</h1>
-                <p>THE CITY NEVER SLEEPS</p>
-            </div>
+    <div class="loading-content">
 
-            <div class="menu-bottom">
-                <button id="play-button" class="menu-button primary-button">
-                    <span>START GAME</span>
-                    <span class="button-arrow">›</span>
-                </button>
+      <p class="studio-label">PK GAMES PRESENTS</p>
 
-                <button id="garage-button" class="menu-button">
-                    CHARACTER GARAGE
-                </button>
+      <h1 class="loading-logo">GCS</h1>
 
-                <button id="settings-button" class="menu-button">
-                    SETTINGS
-                </button>
+      <h2>GRAND CITY STORIES</h2>
 
-                <div class="menu-footer">
-                    PK GAMES <span>•</span> GRAND CITY STORIES
-                </div>
-            </div>
-        </div>
+      <p class="loading-tagline">
+        THE CITY NEVER SLEEPS
+      </p>
 
-        <div id="game-screen" class="hidden">
-            <div id="game-canvas"></div>
-            <div id="game-hud">
-                <div class="hud-top">
-                    <div class="location-name">ANGEL VALLEY</div>
-                    <div class="game-time">12:00</div>
-                </div>
+      <div class="loading-progress">
+        <div class="loading-progress-bar"></div>
+      </div>
 
-                <div class="hud-left">
-                    <button id="map-button" class="hud-icon">MAP</button>
-                    <div id="joystick-area">
-                        <div id="joystick-base">
-                            <div id="joystick-knob"></div>
-                        </div>
-                    </div>
-                    <button id="phone-button" class="hud-icon">PHONE</button>
-                    <button id="weapon-button" class="hud-icon">FIGHT</button>
-                </div>
+      <p class="loading-text">LOADING ANGEL VALLEY...</p>
 
-                <div class="hud-right">
-                    <button class="action-button" id="jump-button">JUMP</button>
-                    <button class="action-button" id="run-button">RUN</button>
-                </div>
-            </div>
-        </div>
     </div>
 
-    <script type="module" src="game.js"></script>
+  </section>
+
+
+  <!-- =================================
+       MAIN MENU
+  ================================== -->
+
+  <main id="main-menu" class="main-menu hidden">
+
+    <header class="menu-header">
+
+      <div class="brand">
+        <span class="brand-logo">GCS</span>
+
+        <div class="brand-info">
+          <strong>GRAND CITY STORIES</strong>
+          <small>ANDROID EDITION</small>
+        </div>
+      </div>
+
+      <div class="studio-name">
+        PK GAMES
+      </div>
+
+    </header>
+
+
+    <section class="menu-content">
+
+      <p class="welcome-label">
+        WELCOME TO
+      </p>
+
+      <h1 class="city-title">
+        ANGEL VALLEY
+      </h1>
+
+      <p class="city-tagline">
+        THE CITY NEVER SLEEPS
+      </p>
+
+      <div class="menu-buttons">
+
+        <button
+          id="start-button"
+          class="menu-button primary-button"
+          type="button"
+        >
+          START GAME
+        </button>
+
+        <button
+          id="garage-button"
+          class="menu-button"
+          type="button"
+        >
+          CHARACTER GARAGE
+        </button>
+
+        <button
+          id="settings-button"
+          class="menu-button"
+          type="button"
+        >
+          SETTINGS
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <footer class="menu-footer">
+      <span>PK GAMES</span>
+      <span>GCS ANDROID EDITION</span>
+    </footer>
+
+  </main>
+
+
+  <!-- =================================
+       GAME SCREEN
+  ================================== -->
+
+  <section id="game-screen" class="game-screen hidden">
+
+    <!-- THREE.JS CANVAS -->
+    <canvas id="game-canvas"></canvas>
+
+
+    <!-- GAME HUD -->
+    <div id="game-hud" class="game-hud">
+
+      <!-- TOP INFORMATION -->
+      <div class="hud-top">
+
+        <div class="location-info">
+          <strong>ANGEL VALLEY</strong>
+          <small id="game-time">08:00</small>
+        </div>
+
+        <div class="hud-brand">
+          GCS
+        </div>
+
+      </div>
+
+
+      <!-- LEFT CONTROLS -->
+      <div class="hud-left">
+
+        <button
+          id="map-button"
+          class="hud-button map-button"
+          type="button"
+        >
+          MAP
+        </button>
+
+        <div
+          id="joystick-base"
+          class="joystick-base"
+          aria-label="Movement joystick"
+        >
+
+          <div
+            id="joystick-knob"
+            class="joystick-knob"
+          ></div>
+
+        </div>
+
+        <div class="utility-buttons">
+
+          <button
+            id="phone-button"
+            class="hud-button"
+            type="button"
+          >
+            PHONE
+          </button>
+
+          <button
+            id="fight-button"
+            class="hud-button"
+            type="button"
+          >
+            ACTION
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT CONTROLS -->
+      <div class="hud-right">
+
+        <button
+          id="jump-button"
+          class="action-button"
+          type="button"
+        >
+          JUMP
+        </button>
+
+        <button
+          id="run-button"
+          class="action-button"
+          type="button"
+        >
+          RUN
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================
+       GAME JAVASCRIPT
+  ================================== -->
+
+  <script type="module" src="./game.js"></script>
+
 </body>
 </html>
