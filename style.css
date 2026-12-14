@@ -1,585 +1,528 @@
-/* =========================================
+
+/* =====================================================
    GCS: GRAND CITY STORIES
    STUDIO: PK GAMES
-   VERSION: 2.0
-   DISPLAY: LANDSCAPE 16:9
-========================================= */
+   CITY: ANGEL VALLEY
+   STYLE: HIGH QUALITY MOBILE UI
+   ===================================================== */
 
-/* ---------- GLOBAL RESET ---------- */
+:root {
+  --bg: #080b12;
+  --panel: rgba(13, 19, 30, 0.92);
+  --panel-light: rgba(27, 37, 53, 0.88);
+  --gold: #e8b85c;
+  --gold-light: #ffd98a;
+  --white: #f5f7fb;
+  --muted: #9aa6b8;
+  --border: rgba(255, 255, 255, 0.13);
+  --danger: #e84b4b;
+  --radius: 14px;
+}
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #050609;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    user-select: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
 
-body {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    touch-action: manipulation;
+button {
+  color: var(--white);
+  font: inherit;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
 }
 
-/* ---------- 16:9 SCREEN ---------- */
+button:active {
+  transform: scale(0.96);
+}
+
+/* COMMON GAME SCREENS */
 
 .loading-screen,
 .main-menu,
 .game-screen {
-    position: absolute;
-    width: min(100vw, 177.7778dvh);
-    height: min(100dvh, 56.25vw);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #080b12;
-    isolation: isolate;
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
-/* ---------- LOADING SCREEN ---------- */
+/* LOADING SCREEN */
 
 .loading-screen {
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    z-index: 100;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(
-            ellipse at center,
-            #18202c 0%,
-            #090c13 48%,
-            #020306 100%
-        );
-}
-
-.loading-screen::before {
-    content: "";
-    position: absolute;
-    width: 65%;
-    height: 65%;
-    border-radius: 50%;
-    background: #d4a64b;
-    filter: blur(130px);
-    opacity: 0.08;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #26344a 0%, #101725 45%, #05070c 100%);
 }
 
 .loading-content {
-    position: relative;
-    z-index: 1;
-    width: 90%;
-    text-align: center;
+  width: 90%;
+  max-width: 520px;
+  text-align: center;
 }
 
 .studio-label {
-    color: #c9a45b;
-    font-size: clamp(9px, 1.1vw, 15px);
-    font-weight: 700;
-    letter-spacing: 6px;
-    margin-bottom: 18px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 800;
+  margin-bottom: 12px;
 }
 
 .loading-logo {
-    color: #f2d18b;
-    font-size: clamp(65px, 11vw, 150px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -8px;
-    text-shadow:
-        0 0 25px #c99a42,
-        0 8px 35px #000000;
+  font-size: clamp(72px, 14vw, 120px);
+  line-height: 0.95;
+  font-weight: 1000;
+  letter-spacing: 8px;
+  color: var(--gold-light);
+  text-shadow:
+    0 0 15px rgba(232, 184, 92, 0.45),
+    0 8px 35px rgba(0, 0, 0, 0.8);
 }
 
 .loading-content h2 {
-    margin-top: 5px;
-    font-size: clamp(12px, 2vw, 27px);
-    font-weight: 800;
-    letter-spacing: 5px;
+  margin-top: 14px;
+  font-size: clamp(15px, 3vw, 22px);
+  letter-spacing: 4px;
 }
 
 .loading-tagline {
-    margin-top: 13px;
-    color: #c4a76b;
-    font-size: clamp(8px, 1vw, 13px);
-    letter-spacing: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 12px;
 }
 
 .loading-progress {
-    width: 30%;
-    height: 3px;
-    margin: 45px auto 0;
-    overflow: hidden;
-    background: #292b30;
-    border-radius: 10px;
+  height: 4px;
+  width: 75%;
+  max-width: 280px;
+  margin: 38px auto 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .loading-progress-bar {
-    width: 35%;
-    height: 100%;
-    background: #d6ad60;
-    box-shadow: 0 0 12px #d6ad60;
-    animation: loading 2s ease-in-out infinite;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #b77a2e, #ffe1a0);
+  transform-origin: left;
+  animation: loading 2.4s ease-in-out forwards;
 }
 
 .loading-text {
-    margin-top: 15px;
-    color: #777e89;
-    font-size: clamp(8px, 0.9vw, 12px);
-    letter-spacing: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 @keyframes loading {
-    0% { transform: translateX(-110%); }
-    100% { transform: translateX(300%); }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-/* ---------- MAIN MENU ---------- */
+/* MAIN MENU */
 
 .main-menu {
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 3.5% 5%;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(3, 5, 9, 0.96) 0%,
-            rgba(3, 5, 9, 0.75) 48%,
-            rgba(3, 5, 9, 0.25) 100%
-        ),
-        radial-gradient(
-            ellipse at 75% 55%,
-            #26374a,
-            #0b101a 65%,
-            #050609
-        );
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 5%;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 15, 0.96), rgba(4, 8, 15, 0.48)),
+    radial-gradient(ellipse at 75% 45%, #34445a 0%, #111b2b 42%, #070a10 100%);
 }
-
-.main-menu::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.85),
-        transparent 55%
-    );
-}
-
-/* ---------- MENU HEADER ---------- */
 
 .menu-header {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand-logo {
-    color: #e6c17c;
-    font-size: clamp(25px, 4vw, 52px);
-    font-weight: 900;
-    font-style: italic;
-    text-shadow: 0 0 20px #b88d43;
+  font-size: 32px;
+  font-weight: 1000;
+  color: var(--gold);
+  letter-spacing: 2px;
 }
 
 .brand-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .brand-info strong {
-    color: #ffffff;
-    font-size: clamp(10px, 1.3vw, 17px);
-    letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
 }
 
 .brand-info small {
-    color: #9a9da6;
-    font-size: clamp(8px, 0.9vw, 12px);
-    letter-spacing: 2px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
 }
 
 .studio-name {
-    color: #c9a45b;
-    font-size: clamp(9px, 1.1vw, 15px);
-    font-weight: 700;
-    letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-weight: bold;
 }
 
-/* ---------- MENU CONTENT ---------- */
-
 .menu-content {
-    position: absolute;
-    left: 8%;
-    top: 34%;
-    z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin-left: 3%;
 }
 
 .welcome-label {
-    color: #d4ad65;
-    font-size: clamp(10px, 1.2vw, 16px);
-    letter-spacing: 5px;
-    font-weight: 700;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 8px;
 }
 
 .city-title {
-    margin-top: 12px;
-    color: #ffffff;
-    font-size: clamp(35px, 6.5vw, 88px);
-    font-weight: 900;
-    letter-spacing: -2px;
-    text-shadow: 0 5px 25px #000000;
+  font-size: clamp(38px, 8vw, 76px);
+  font-weight: 1000;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
 }
 
 .city-tagline {
-    margin-top: 12px;
-    color: #c5a36a;
-    font-size: clamp(9px, 1.2vw, 15px);
-    letter-spacing: 4px;
+  color: #c2cbd7;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
-/* ---------- MENU BUTTONS ---------- */
-
 .menu-buttons {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    width: 280px;
-    max-width: 45vw;
-    margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(260px, 75%);
+  margin-top: 30px;
 }
 
 .menu-button {
-    width: 100%;
-    min-height: 43px;
-    padding: 0 18px;
-    border: 1px solid rgba(215, 179, 112, 0.45);
-    border-radius: 5px;
-    background: rgba(15, 18, 24, 0.88);
-    color: #e9e9e9;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    cursor: pointer;
-    transition: 0.25s ease;
+  min-height: 43px;
+  padding: 12px 18px;
+  text-align: left;
+  border-radius: 7px;
+  background: rgba(17, 26, 40, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  transition: 0.2s ease;
 }
 
 .menu-button:hover {
-    background: #29231a;
-    border-color: #e2bd77;
-    transform: translateX(5px);
+  border-color: var(--gold);
+  background: rgba(232, 184, 92, 0.13);
 }
 
 .primary-button {
-    min-height: 50px;
-    background: linear-gradient(
-        100deg,
-        #b88a43,
-        #e4c17c,
-        #9d7033
-    );
-    color: #101014;
-    border: none;
-    font-size: 13px;
-    box-shadow: 0 5px 25px rgba(198, 151, 73, 0.2);
+  color: #17120a;
+  background: linear-gradient(110deg, #c18a3e, #ffe0a0);
+  border: none;
 }
-
-.primary-button:hover {
-    background: linear-gradient(
-        100deg,
-        #d0a75e,
-        #f2d89d
-    );
-}
-
-/* ---------- MENU FOOTER ---------- */
 
 .menu-footer {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-    margin-top: 13px;
-    color: #777e88;
-    font-size: 8px;
-    letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+  color: #8290a3;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
-.menu-footer span:first-child {
-    color: #d2aa65;
-}
-
-/* ---------- GAME SCREEN ---------- */
+/* GAME SCREEN */
 
 .game-screen {
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-    background: #101820;
+  z-index: 10;
+  background: #101820;
 }
-
-/* Actual Three.js canvas */
 
 #game-canvas {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    outline: none;
-    touch-action: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
 }
 
-/* ---------- GAME HUD ---------- */
+/* GAME HUD */
 
 .game-hud {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
 }
 
-.game-hud button {
-    pointer-events: auto;
-    cursor: pointer;
-    touch-action: none;
+.game-hud button,
+.joystick-base {
+  pointer-events: auto;
 }
-
-/* ---------- HUD TOP ---------- */
 
 .hud-top {
-    position: absolute;
-    top: 3%;
-    left: 3%;
-    right: 3%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .location-info {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 8px 13px;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 5px;
-    background: rgba(5, 8, 13, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: rgba(5, 9, 15, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
 }
 
 .location-info strong {
-    color: #ffffff;
-    font-size: clamp(9px, 1vw, 13px);
-    letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 .location-info small {
-    color: #c9a45b;
-    font-size: clamp(8px, 0.8vw, 11px);
+  color: var(--gold-light);
+  font-size: 10px;
 }
 
 .hud-brand {
-    color: #e6c17c;
-    font-size: clamp(20px, 3vw, 38px);
-    font-weight: 900;
-    font-style: italic;
-    text-shadow: 0 0 15px #b88d43;
+  font-size: 25px;
+  font-weight: 1000;
+  color: var(--gold);
+  text-shadow: 0 3px 12px #000;
 }
 
-/* ---------- HUD LEFT ---------- */
+/* LEFT HUD */
 
 .hud-left {
-    position: absolute;
-    left: 3%;
-    bottom: 7%;
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
-    pointer-events: none;
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
 }
 
 .hud-button,
 .action-button {
-    min-width: 58px;
-    min-height: 43px;
-    padding: 8px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 8px;
-    background: rgba(8, 12, 19, 0.82);
-    color: white;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    backdrop-filter: blur(8px);
-}
-
-.hud-button:active,
-.action-button:active {
-    background: #b78b4b;
-    color: #090b10;
+  min-width: 62px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(9, 15, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  backdrop-filter: blur(7px);
 }
 
 .map-button {
-    pointer-events: auto;
+  position: absolute;
+  bottom: 145px;
+  left: 0;
+  border-color: rgba(232, 184, 92, 0.65);
 }
 
-/* ---------- JOYSTICK ---------- */
+/* JOYSTICK */
 
 .joystick-base {
-    width: clamp(75px, 12vw, 125px);
-    height: clamp(75px, 12vw, 125px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-radius: 50%;
-    background: rgba(10, 14, 21, 0.42);
-    backdrop-filter: blur(5px);
-    pointer-events: auto;
-    touch-action: none;
+  width: 112px;
+  height: 112px;
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(12, 20, 31, 0.45);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
+  touch-action: none;
 }
 
 .joystick-knob {
-    width: 42%;
-    height: 42%;
-    border: 2px solid rgba(255,255,255,0.65);
-    border-radius: 50%;
-    background: rgba(205, 169, 103, 0.75);
-    box-shadow: 0 0 15px rgba(205, 169, 103, 0.3);
-    pointer-events: none;
+  position: absolute;
+  width: 47px;
+  height: 47px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(145deg, #65758a, #202d40);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
-
-/* ---------- UTILITY BUTTONS ---------- */
 
 .utility-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-/* ---------- HUD RIGHT ---------- */
+/* RIGHT HUD */
 
 .hud-right {
-    position: absolute;
-    right: 4%;
-    bottom: 9%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    pointer-events: auto;
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
 }
 
 .action-button {
-    min-width: 65px;
-    min-height: 48px;
+  min-width: 68px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 23, 35, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.32);
 }
 
-/* ---------- PORTRAIT WARNING ---------- */
+#jump-button {
+  border-color: rgba(100, 190, 255, 0.8);
+}
+
+#run-button {
+  border-color: rgba(232, 184, 92, 0.85);
+}
+
+/* BUTTON INTERACTIONS */
+
+.hud-button:active,
+.action-button:active {
+  background: rgba(232, 184, 92, 0.4);
+  transform: scale(0.94);
+}
+
+/* PORTRAIT PHONE: ROTATE THE GAME VIEW,
+   NOT A ROTATION WARNING */
 
 @media screen and (orientation: portrait) {
+  .loading-screen,
+  .main-menu,
+  .game-screen {
+    width: 100vh;
+    height: 100vw;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+
+  @supports (height: 100dvh) {
     .loading-screen,
     .main-menu,
     .game-screen {
-        display: none !important;
+      width: 100dvh;
+      height: 100vw;
     }
-
-    body::before {
-        content: "PLEASE ROTATE YOUR PHONE";
-        position: fixed;
-        inset: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 30px;
-        background: #080b12;
-        color: #e3bd78;
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 3px;
-        text-align: center;
-    }
-
-    body::after {
-        content: "GCS  •  GRAND CITY STORIES  •  LANDSCAPE 16:9";
-        position: fixed;
-        top: 58%;
-        left: 0;
-        width: 100%;
-        color: #8d929b;
-        font-size: 10px;
-        letter-spacing: 2px;
-        text-align: center;
-    }
+  }
 }
 
-/* ---------- SMALL LANDSCAPE SCREENS ---------- */
+/* SMALL LANDSCAPE SCREENS */
 
 @media screen and (orientation: landscape) and (max-height: 420px) {
-    .main-menu {
-        padding: 2% 4%;
-    }
+  .main-menu {
+    padding: 12px 4%;
+  }
 
-    .menu-content {
-        top: 23%;
-    }
+  .menu-buttons {
+    gap: 7px;
+    margin-top: 17px;
+    width: 230px;
+  }
 
-    .menu-buttons {
-        width: 225px;
-        gap: 6px;
-        margin-top: 12px;
-    }
+  .menu-button {
+    min-height: 35px;
+    padding: 8px 13px;
+  }
 
-    .menu-button {
-        min-height: 33px;
-    }
+  .joystick-base {
+    width: 90px;
+    height: 90px;
+  }
 
-    .primary-button {
-        min-height: 38px;
-    }
+  .joystick-knob {
+    width: 39px;
+    height: 39px;
+  }
 
-    .hud-left {
-        bottom: 4%;
-    }
+  .map-button {
+    bottom: 115px;
+  }
 
-    .hud-right {
-        bottom: 5%;
-    }
+  .hud-left {
+    bottom: 12px;
+  }
 
-    .joystick-base {
-        width: 75px;
-        height: 75px;
-    }
-   }
+  .hud-right {
+    bottom: 15px;
+  }
 
+  .action-button {
+    min-width: 58px;
+    min-height: 42px;
+  }
+}
+
+/* REDUCE UNWANTED SELECTION */
+
+canvas,
+button,
+.joystick-base,
+.joystick-knob {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
