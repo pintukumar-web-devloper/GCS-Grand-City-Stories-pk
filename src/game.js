@@ -1,67 +1,98 @@
 
 /* =====================================================
    GCS: GRAND CITY STORIES
-   PK GAMES | ANGEL VALLEY
-   MAIN GAME ENTRY
+   MAIN GAME ENGINE
+   CHARACTER + JOYSTICK + TOUCH CAMERA
+   STUDIO: PK GAMES
+   CREATED BY: PINTU KUMAR
    ===================================================== */
 
 import * as THREE from "three";
 
-const Game = {
-  scene: null,
-  camera: null,
-  renderer: null,
-  clock: null,
-  player: null,
-  running: false,
+import { createPlayer } from "./player/Player.js";
+import { PlayerController } from "./player/PlayerController.js";
+import { FollowCamera } from "./camera/FollowCamera.js";
+import { Joystick } from "./controls/Joystick.js";
 
-  elements: {},
+class GCSGame {
+  constructor() {
+    this.scene = null;
+    this.camera = null;
+    this.renderer = null;
+    this.clock = null;
+
+    this.player = null;
+    this.playerController = null;
+    this.followCamera = null;
+    this.joystick = null;
+
+    this.running = false;
+    this.animationId = null;
+
+    this.elements = {};
+  }
 
   init() {
     this.cacheElements();
 
     if (!this.elements.canvas) {
-      console.error("GCS: Game canvas not found.");
+      console.error("GCS: Game canvas not found!");
       return;
     }
 
-    this.createScene();
-    this.createCamera();
-    this.createRenderer();
-    this.createLights();
-    this.createGround();
-    this.createPlayer();
-    this.createClock();
-    this.bindEvents();
+    try {
+      this.createScene();
+      this.createCamera();
+      this.createRenderer();
+      this.createLights();
+      this.createWorld();
+      this.createPlayer();
+      this.createControllers();
 
-    this.resize();
-    this.showMenu();
+      this.clock = new THREE.Clock();
 
-    console.log("GCS: Angel Valley initialized.");
-  },
+      this.bindEvents();
+      this.resize();
+      this.showMenu();
+
+      console.log("GCS: Initialization successful.");
+    } catch (error) {
+      console.error("GCS Initialization Error:", error);
+    }
+  }
 
   cacheElements() {
-    const ids = [
-      "loading-screen",
-      "main-menu",
-      "game-screen",
-      "game-canvas",
-      "start-button",
-      "garage-button",
-      "settings-button",
-      "game-time"
-    ];
+    this.elements = {
+      loading: document.getElementById("loading-screen"),
+      menu: document.getElementById("main-menu"),
+      game: document.getElementById("game-screen"),
 
-    ids.forEach((id) => {
-      this.elements[id] = document.getElementById(id);
-    });
-  },
+      canvas: document.getElementById("game-canvas"),
+
+      start: document.getElementById("start-button"),
+      garage: document.getElementById("garage-button"),
+      settings: document.getElementById("settings-button"),
+
+      time: document.getElementById("game-time"),
+      map: document.getElementById("map-button"),
+      phone: document.getElementById("phone-button"),
+
+      jump: document.getElementById("jump-button"),
+      run: document.getElementById("run-button")
+    };
+  }
 
   createScene() {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x91b8d5);
-    this.scene.fog = new THREE.Fog(0x91b8d5, 35, 180);
-  },
+
+    this.scene.background = new THREE.Color(0x87b9d9);
+
+    this.scene.fog = new THREE.Fog(
+      0x87b9d9,
+      70,
+      220
+    );
+  }
 
   createCamera() {
     this.camera = new THREE.PerspectiveCamera(
@@ -72,11 +103,11 @@ const Game = {
     );
 
     this.camera.position.set(0, 5, 9);
-  },
+  }
 
   createRenderer() {
     this.renderer = new THREE.WebGLRenderer({
-      canvas: this.elements["game-canvas"],
+      canvas: this.elements.canvas,
       antialias: false,
       alpha: false,
       powerPreference: "high-performance"
@@ -86,41 +117,40 @@ const Game = {
       Math.min(window.devicePixelRatio || 1, 1.5)
     );
 
-    this.renderer.shadowMap.enabled = false;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.1;
-  },
+
+    this.renderer.shadowMap.enabled = false;
+  }
 
   createLights() {
-    const ambient = new THREE.HemisphereLight(
-      0xc5ddff,
-      0x39402d,
+    const ambientLight = new THREE.HemisphereLight(
+      0xffffff,
+      0x52606b,
       2
     );
 
-    this.scene.add(ambient);
+    this.scene.add(ambientLight);
 
     const sunlight = new THREE.DirectionalLight(
-      0xffe0b0,
-      2.2
+      0xffffff,
+      2
     );
 
-    sunlight.position.set(-30, 60, 25);
+    sunlight.position.set(30, 50, 20);
+
     this.scene.add(sunlight);
-  },
+  }
 
-  createGround() {
-    const groundGeometry = new THREE.PlaneGeometry(300, 300);
-
-    const groundMaterial = new THREE.MeshStandardMaterial({
-      color: 0x65735c,
-      roughness: 1
-    });
-
+  createWorld() {
     const ground = new THREE.Mesh(
-      groundGeometry,
-      groundMaterial
+      new THREE.PlaneGeometry(300, 300),
+      new THREE.MeshStandardMaterial({
+        color: 0x4c7650,
+        roughness: 1
+      })
     );
 
     ground.rotation.x = -Math.PI / 2;
@@ -128,100 +158,158 @@ const Game = {
 
     this.scene.add(ground);
 
-    this.createRoad(0, 0, 12, 300);
-    this.createRoad(0, 0, 300, 12);
-  },
+    const roadMaterial = new THREE.MeshStandardMaterial({
+      color: 0x30343a,
+      roughness: 0.95
+    });
 
-  createRoad(x, z, width, length) {
-    const road = new THREE.Mesh(
-      new THREE.PlaneGeometry(width, length),
-      new THREE.MeshStandardMaterial({
-        color: 0x292e35,
-        roughness: 0.95
-      })
+    const mainRoad = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 300),
+      roadMaterial
     );
 
-    road.rotation.x = -Math.PI / 2;
-    road.position.set(x, 0.01, z);
+    mainRoad.rotation.x = -Math.PI / 2;
+    mainRoad.position.y = 0.01;
 
-    this.scene.add(road);
-  },
+    this.scene.add(mainRoad);
+
+    const crossRoad = new THREE.Mesh(
+      new THREE.PlaneGeometry(300, 14),
+      roadMaterial
+    );
+
+    crossRoad.rotation.x = -Math.PI / 2;
+    crossRoad.position.y = 0.02;
+
+    this.scene.add(crossRoad);
+  }
 
   createPlayer() {
-    const group = new THREE.Group();
+    this.player = createPlayer();
 
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x263d5b,
-      roughness: 0.8
-    });
+    if (!this.player) {
+      throw new Error("Player creation failed.");
+    }
 
-    const skinMaterial = new THREE.MeshStandardMaterial({
-      color: 0xb87952,
-      roughness: 0.9
-    });
+    this.player.position.set(0, 0, 0);
 
-    const body = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.38, 0.65, 4, 8),
-      bodyMaterial
+    this.scene.add(this.player);
+  }
+
+  createControllers() {
+    this.playerController = new PlayerController(
+      this.player,
+      this.camera
     );
 
-    body.position.y = 1.05;
-    group.add(body);
-
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(0.25, 12, 12),
-      skinMaterial
+    this.followCamera = new FollowCamera(
+      this.camera,
+      this.player
     );
 
-    head.position.y = 1.85;
-    group.add(head);
+    this.joystick = new Joystick((x, y) => {
+      this.playerController.setJoystick(x, y);
+    });
 
-    group.position.set(0, 0, 3);
-
-    this.scene.add(group);
-    this.player = group;
-  },
-
-  createClock() {
-    this.clock = new THREE.Clock();
-  },
+    this.followCamera.update(1);
+  }
 
   bindEvents() {
-    this.elements["start-button"]?.addEventListener(
-      "click",
-      () => this.startGame()
-    );
+    window.addEventListener("resize", () => {
+      this.resize();
+    });
 
-    this.elements["garage-button"]?.addEventListener(
-      "click",
-      () => alert("Character Garage is under development.")
-    );
+    if (this.elements.start) {
+      this.elements.start.addEventListener("click", () => {
+        this.startGame();
+      });
+    }
 
-    this.elements["settings-button"]?.addEventListener(
-      "click",
-      () => alert("Settings are under development.")
-    );
+    if (this.elements.garage) {
+      this.elements.garage.addEventListener("click", () => {
+        alert("GCS Garage Coming Soon!");
+      });
+    }
 
-    window.addEventListener("resize", () => this.resize());
+    if (this.elements.settings) {
+      this.elements.settings.addEventListener("click", () => {
+        alert("GCS Settings Coming Soon!");
+      });
+    }
+
+    if (this.elements.jump) {
+      this.elements.jump.addEventListener("click", () => {
+        if (this.running) {
+          this.playerController.jump();
+        }
+      });
+    }
+
+    if (this.elements.run) {
+      const startRunning = (event) => {
+        event.preventDefault();
+
+        if (this.running) {
+          this.playerController.setRunning(true);
+        }
+      };
+
+      const stopRunning = () => {
+        this.playerController.setRunning(false);
+      };
+
+      this.elements.run.addEventListener(
+        "pointerdown",
+        startRunning
+      );
+
+      this.elements.run.addEventListener(
+        "pointerup",
+        stopRunning
+      );
+
+      this.elements.run.addEventListener(
+        "pointercancel",
+        stopRunning
+      );
+
+      this.elements.run.addEventListener(
+        "lostpointercapture",
+        stopRunning
+      );
+    }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && this.clock) {
-        this.clock.stop();
-      } else if (this.running && this.clock) {
-        this.clock.start();
+      if (document.hidden) {
+        this.pauseGame();
       }
     });
-  },
+  }
 
   showMenu() {
-    this.elements["loading-screen"]?.classList.add("hidden");
-    this.elements["game-screen"]?.classList.add("hidden");
-    this.elements["main-menu"]?.classList.remove("hidden");
-  },
+    if (this.elements.loading) {
+      this.elements.loading.classList.add("hidden");
+    }
+
+    if (this.elements.game) {
+      this.elements.game.classList.add("hidden");
+    }
+
+    if (this.elements.menu) {
+      this.elements.menu.classList.remove("hidden");
+    }
+  }
 
   startGame() {
-    this.elements["main-menu"]?.classList.add("hidden");
-    this.elements["game-screen"]?.classList.remove("hidden");
+    if (this.running) return;
+
+    if (this.elements.menu) {
+      this.elements.menu.classList.add("hidden");
+    }
+
+    if (this.elements.game) {
+      this.elements.game.classList.remove("hidden");
+    }
 
     this.resize();
 
@@ -229,53 +317,82 @@ const Game = {
     this.clock.start();
 
     this.animate();
-  },
+  }
+
+  pauseGame() {
+    this.running = false;
+
+    if (this.animationId !== null) {
+      cancelAnimationFrame(this.animationId);
+      this.animationId = null;
+    }
+
+    if (this.clock) {
+      this.clock.stop();
+    }
+
+    if (this.joystick) {
+      this.joystick.reset();
+    }
+
+    if (this.playerController) {
+      this.playerController.setRunning(false);
+    }
+  }
 
   resize() {
-    if (!this.renderer || !this.camera) return;
+    if (!this.camera || !this.renderer) return;
 
-    const canvas = this.elements["game-canvas"];
+    const canvas = this.elements.canvas;
+
     const width = canvas.clientWidth || window.innerWidth;
     const height = canvas.clientHeight || window.innerHeight;
+
+    if (width <= 0 || height <= 0) return;
 
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
 
     this.renderer.setSize(width, height, false);
-  },
+  }
 
   update(delta) {
-    if (!this.player) return;
-
-    const target = this.player.position.clone();
-    target.y += 2.5;
-    target.z += 7;
-
-    this.camera.position.lerp(target, Math.min(delta * 4, 1));
-
-    const lookTarget = this.player.position.clone();
-    lookTarget.y += 1;
-
-    this.camera.lookAt(lookTarget);
-
-    const timeElement = this.elements["game-time"];
-
-    if (timeElement) {
-      timeElement.textContent = "08:00";
+    if (this.playerController) {
+      this.playerController.update(delta);
     }
-  },
+
+    if (this.followCamera) {
+      this.followCamera.update(delta);
+    }
+
+    if (this.elements.time) {
+      this.elements.time.textContent = "08:00 AM";
+    }
+  }
 
   animate() {
     if (!this.running) return;
 
-    requestAnimationFrame(() => this.animate());
+    this.animationId = requestAnimationFrame(() => {
+      this.animate();
+    });
 
-    const delta = Math.min(this.clock.getDelta(), 0.05);
+    const delta = Math.min(
+      this.clock.getDelta(),
+      0.05
+    );
 
     this.update(delta);
-    this.renderer.render(this.scene, this.camera);
+
+    this.renderer.render(
+      this.scene,
+      this.camera
+    );
   }
-};
+}
+
+const Game = new GCSGame();
 
 Game.init();
-  
+
+export default Game;
